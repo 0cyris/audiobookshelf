@@ -2,12 +2,16 @@
 
 - Repository: audiobookshelf-client-react
 - Needs: 05
-- Status: todo
+- Status: done
 
 Port `onKeyDown`, `onWheel` and the pinch functions.
 
 ## Done when
 
-- [ ] Arrow keys, Page Up/Down, Home, End, Esc, Ctrl + plus / minus / 0
-- [ ] Wheel page turn in single page mode, one page per movement
-- [ ] Pinch zoom on a phone
+- [x] Arrow keys, Page Up/Down, Home, End, Esc, Ctrl + plus / minus / 0
+- [x] Wheel page turn in single page mode, one page per movement
+- [x] Pinch zoom on a phone
+
+## Notes
+
+Pinch zoom is tested with simulated touch in Chromium only. Test it on a real phone (ticket 13).

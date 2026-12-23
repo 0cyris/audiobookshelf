@@ -2,13 +2,13 @@
 
 - Repository: audiobookshelf-client-react
 - Needs: none
-- Status: todo
+- Status: done
 
 Pure TypeScript. Port `relayout`, `computeFitScale`, current page detection and visible page calculation from the Vue reader.
 
 ## Done when
 
-- [ ] Scroll, single and two page layouts
-- [ ] Fit width, fit page, actual size, custom scale
-- [ ] Mixed page sizes and rotation
-- [ ] Unit tests
+- [x] Scroll, single and two page layouts
+- [x] Fit width, fit page, actual size, custom scale
+- [x] Mixed page sizes and rotation
+- [x] Unit tests

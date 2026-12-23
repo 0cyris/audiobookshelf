@@ -1,6 +1,6 @@
 # Fork specification: PDF reader on Audiobookshelf v3
 
-Status: proposed. Nothing in this file is built yet.
+Status: in progress. See [`tickets/`](tickets/README.md).
 Checked against server v3.0.1, React client v1.1.0 and `foliate-js` `abs-1.0.1`.
 
 ## 1. Goal
@@ -32,7 +32,7 @@ New files:
 - `cypress/tests/fork/`: tests
 - `.github/workflows/fork-sync.yml`: sync and release
 
-Changed upstream file (only one): `src/contexts/EreaderContext.tsx`. When `ebookFormat` is `pdf`, render the fork reader. For all other formats, render `EreaderOverlay`. Both use the same props.
+Changed upstream file (only one line): the `EreaderOverlay` import in `src/contexts/EreaderContext.tsx`. It points to `src/fork/ForkEreaderOverlay.tsx`, which sends `pdf` to the fork reader and all other formats to the upstream reader.
 
 Do not change `package.json`, the lockfile, `en-us.json` or `foliate-js`. Keep the English strings in `src/fork/pdf/`.
 
@@ -61,12 +61,12 @@ Use the PDF.js 5.5 files that upstream copies to `/vendor/pdfjs/`. Load them at 
 
 - Replace `renderTextLayer()` (3.11) with the `TextLayer` class (5.x). Set the 5.x scale CSS variables.
 - Set `cMapUrl`, `standardFontDataUrl` and `isEvalSupported: false`.
-- Upstream does not ship the PDF.js `wasm` files. Some scanned PDFs (JPEG 2000, JBIG2) can need them. Test this first. If necessary, add the files from the same PDF.js version and set `wasmUrl`.
+- Upstream does not ship the PDF.js `wasm` files, which scanned PDFs (JPEG 2000, JBIG2) need. The fork adds them from the same PDF.js version and sets `wasmUrl`.
 - Test that the PDF.js version is the expected version, so that an upstream update cannot change it silently.
 
 ### 3.4 Loading large files
 
-The upstream ebook route ignores Range requests and reads the full file into memory. The fork route must forward `Range`, and return the status, `Content-Range`, `Accept-Ranges` and body stream. Use the upstream `items/[id]/file/[fileId]/media` route as the pattern. It also refreshes the session cookies.
+The upstream ebook route ignores Range requests and reads the full file into memory. The fork route forwards `Range`, and returns the status, `Content-Range`, `Accept-Ranges` and body stream. Next removes `Content-Length`, so the reader uses `PDFDataRangeTransport` and gets the size from `Content-Range`. Use the upstream `items/[id]/file/[fileId]/media` route as the pattern. It also refreshes the session cookies.
 
 Keep `disableAutoFetch: true` and the 64 KB range size from the Vue reader.
 
@@ -97,7 +97,7 @@ Version rule: the tag without `-fork.N` must equal `clientReactRelease`. The Doc
 
 | Failure | Repair |
 |---|---|
-| Conflict in `EreaderContext.tsx` | Add the PDF branch again |
+| Conflict in `EreaderContext.tsx` | Point the `EreaderOverlay` import to `@/fork/ForkEreaderOverlay` again |
 | Conflict in `Dockerfile` | Add the two `ARG` lines again |
 | Typecheck fails in `src/fork/` | Upstream changed a shared component. Update the import or props. |
 | PDF.js version test fails | Test the reader with the new version. Update the wasm files and expected version. |

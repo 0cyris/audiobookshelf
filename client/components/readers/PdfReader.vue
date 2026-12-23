@@ -360,6 +360,8 @@ export default {
           httpHeaders: {
             Authorization: `Bearer ${token}`
           },
+          // CVE-2024-4367: pdf.js 3.x can run script from a crafted font when this is on
+          isEvalSupported: false,
           // Stream only what is needed - rulebooks can be hundreds of MB
           disableAutoFetch: true,
           rangeChunkSize: 65536
